@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ml-black: #000000;
+  --color-ml-white: #FFFFFF;
+  --color-ml-purple: #7B2CFF;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #000000;
+    color: #FFFFFF;
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #7B2CFF;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom hairline surfaces strictly inside #000 / #FFF / #7B2CFF */
+.ml-surface {
+  background-color: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ml-surface-soft {
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ml-hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ml-hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ml-btn-outline {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-btn-outline:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.ml-btn-outline:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ml-btn-solid {
+  background-color: #7B2CFF;
+  color: #FFFFFF;
+  border: 1px solid #7B2CFF;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-btn-solid:hover:not(:disabled) {
+  background-color: #8942FF;
+  border-color: #8942FF;
+}
+
+.ml-btn-solid:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Custom sleek range input for smartphone lighting intensity */
+.ml-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  outline: none;
+}
+
+.ml-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #7B2CFF;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.ml-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #7B2CFF;
+  cursor: pointer;
+}
+
+/* Rotating animated purple border for Premium Download Button */
+@property --ml-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ml-border-orbit {
+  0% {
+    --ml-angle: 0deg;
+  }
+  100% {
+    --ml-angle: 360deg;
+  }
+}
+
+.ml-dl-shell {
+  position: relative;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--ml-angle),
+    rgba(255, 255, 255, 0.12) 0deg,
+    rgba(123, 44, 255, 0.18) 120deg,
+    #7B2CFF 205deg,
+    rgba(255, 255, 255, 0.9) 240deg,
+    #7B2CFF 275deg,
+    rgba(123, 44, 255, 0.18) 320deg,
+    rgba(255, 255, 255, 0.12) 360deg
+  );
+  animation: ml-border-orbit 6s linear infinite;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-dl-shell:hover:not(:disabled) {
+  animation-duration: 2.6s;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 10px 26px rgba(123, 44, 255, 0.35));
+}
+
+.ml-dl-shell:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ml-dl-core {
+  background-color: #060608;
+  border-radius: 9999px;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ml-dl-shell:hover:not(:disabled) .ml-dl-core {
+  background-color: #0B0812;
+}
+
+.ml-dl-shell[data-state='started'] {
+  background: #7B2CFF;
+  animation: none;
+}
+
+.ml-dl-shell[data-state='started'] .ml-dl-core {
+  background-color: #7B2CFF;
+}
+
+/* Fallback orbit when @property isn't supported */
+@supports not (background: conic-gradient(from var(--ml-angle), red, blue)) {
+  .ml-dl-shell {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), #7B2CFF, rgba(255, 255, 255, 0.25));
+    animation: none;
+  }
+}
+
+/* Compositor-only cinematic motion */
+@keyframes ml-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ml-wave-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2.5%, 0, 0);
+  }
+}
+
+@keyframes ml-wave-drift-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+@keyframes ml-logo-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ml-splash-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.animate-ml-reveal {
+  animation: ml-reveal-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ml-d1 {
+  animation-delay: 80ms;
+}
+
+.animate-ml-d2 {
+  animation-delay: 160ms;
+}
+
+.animate-ml-d3 {
+  animation-delay: 240ms;
+}
+
+.animate-ml-wave {
+  animation: ml-wave-drift 20s ease-in-out infinite;
+}
+
+.animate-ml-wave-slow {
+  animation: ml-wave-drift-slow 28s ease-in-out infinite;
+}
+
+.animate-ml-logo {
+  animation: ml-logo-settle 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ml-splash-out {
+  animation: ml-splash-fade 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ml-reveal,
+  .animate-ml-wave,
+  .animate-ml-wave-slow,
+  .animate-ml-logo,
+  .animate-ml-splash-out,
+  .ml-dl-shell {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ml-btn-outline,
+  .ml-btn-solid,
+  .ml-dl-core {
+    transition: none !important;
+  }
+}
