@@ -1,0 +1,6 @@
+{
+  "name": "MemeLab",
+  "description": "Create, remix, and share memes on Android. Official MemeLab website, live APK downloads, and private release management console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

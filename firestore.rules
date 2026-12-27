@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net: MemeLab release metadata is stored in Cloudflare D1
+    // and APK binaries are stored in a private Cloudflare R2 bucket.
+    // Firebase is enabled exclusively for Google Sign-In authentication on /owner.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Explicitly locked-down connectivity probe path
+    match /test/{docId} {
+      allow get: if isValidId(docId) && false;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

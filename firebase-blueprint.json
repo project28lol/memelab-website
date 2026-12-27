@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "ConnectionCheck": {
+      "title": "ConnectionCheck",
+      "description": "Read-only connectivity probe path used to confirm Firebase client reachability. Application release metadata and APK binaries are stored in Cloudflare D1 and R2, not Firestore.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Connectivity check status label",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "required": ["status"]
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": {
+        "$ref": "#/entities/ConnectionCheck"
+      },
+      "description": "Locked-down connectivity check path. Denied by default in production firestore.rules; MemeLab release metadata lives in Cloudflare D1 and APK binaries live in private Cloudflare R2."
+    }
+  }
+}

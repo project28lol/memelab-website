@@ -1,0 +1,31 @@
+# =============================================================================
+# MemeLab — Cloudflare Pages + D1 + R2 Configuration
+# =============================================================================
+# Update `database_id` after running:
+#   npx wrangler d1 create memelab-releases
+# Create the private R2 bucket with:
+#   npx wrangler r2 bucket create memelab-apks
+# Set secrets (NEVER put real secrets in this file):
+#   npx wrangler pages secret put OWNER_EMAIL
+#   npx wrangler pages secret put FIREBASE_PROJECT_ID
+# =============================================================================
+
+name = "memelab-website"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+[vars]
+ALLOWED_ORIGINS = ""
+MAX_APK_SIZE_BYTES = "104857600"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "memelab-releases"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "APK_BUCKET"
+bucket_name = "memelab-apks"
+preview_bucket_name = "memelab-apks-preview"
